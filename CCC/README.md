@@ -1,3 +1,11 @@
+# CCC-Web 0.2.9
+
+City boundary and frustum containment disabled for all orbit shots; arrival shots may place the camera outside the map. Mechanical orbit elevation and zoom limits, obstruction checks and presentation timing retained. Map edges may be visible.
+
+# CCC-Web 0.2.8
+
+Unit population increases trigger a provisional ground-level reveal followed by elevated geographic context. Obstructed or out-of-bounds camera candidates fall back to elevated framing. Arrival identity is inferred from completed-turn snapshots, not guaranteed. Ground shot uses sky background; full low-angle boundary masking is not implemented. Browser verification pending.
+
 # CCC-Web 0.2.7
 
 Untimed gameplay enabled by default. The browser scheduler holds the original gameplay keyboard polling routine until a key arrives; the original BASIC and runtime are unchanged. Menus retain their existing behavior. Uncheck Untimed gameplay to restore the original polling budget. The camera continues rendering while waiting; an active shot may finish before returning to tactical hover. Input is not locked during shots.

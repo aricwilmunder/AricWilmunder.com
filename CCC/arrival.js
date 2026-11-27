@@ -1,0 +1,3 @@
+// Ground-level shot: unit foreground, monster background. Reject obstructed candidates.
+export function arrivalShot(unit,monster,blocked=()=>false){const dx=monster.x-unit.x,dz=monster.z-unit.z,d=Math.hypot(dx,dz);if(d<70)return null;const x=dx/d,z=dz/d;for(const side of [0,55,-55,100,-100]){const eye={x:unit.x-x*135-z*side,y:22,z:unit.z-z*135+x*side};const target={x:unit.x+x*Math.min(d*.4,180),y:Math.min(100,35+d*.08),z:unit.z+z*Math.min(d*.4,180)};if(!blocked(eye,{...unit,y:24})&&!blocked(eye,{...monster,y:185}))return {eye,target};}return null;}
+export function arrivalEvent(e){return e?.type==='unit.count'&&e.after>e.before;}
