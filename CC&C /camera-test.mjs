@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {CameraAI,constrain,footprint,SHOTS} from './cameraAI.js';
+function check(p){for(const [x,z] of footprint(p.az,p.el,p.dist)){assert.ok(p.x+x>=-1e-6&&p.x+x<=8192+1e-6);assert.ok(p.z+z>=-1e-6&&p.z+z<=8192+1e-6);}}
+for(const x of [0,128,4096,8064,8192])for(const z of [0,128,4096,8064,8192])for(const az of [0,.35,1.5,3,5])for(const [el,dist] of Object.values(SHOTS))check(constrain({x,z,az,el,dist}));const ai=new CameraAI();ai.observe({x:128,z:128},{});for(const mode of Object.keys(SHOTS)){ai.select(mode);for(let i=0;i<120;i++)check(ai.tick(1/60));}ai.override(100, -200, 3000);for(let i=0;i<120;i++)check(ai.tick(1/60));console.log('PASS 500 shot constraints and smoothed transitions');

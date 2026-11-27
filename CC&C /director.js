@@ -1,0 +1,11 @@
+// Presentation policy. No writes to the simulation.
+export function inputPhase(vm){return [504,510].includes(vm.code[vm.pc]?.line)&&vm.code[vm.calls.at(-1)]?.line===5039;}
+// Stop before the polling loop consumes its finite budget. Menus remain unchanged.
+export function holdForInput(vm,untimed=true){return untimed&&inputPhase(vm)&&!vm.keys.length;}
+export class Director {
+ constructor(){this.reset()}
+ reset(){this.phase='idle';this.reason='Awaiting world';this.shot=null;this.left=0;this.seen=new Set();this.lastSection=null;}
+ update(state,events=[],waiting=false){if(!state?.monster)return;const m=state.monster.position;this.center={x:state.terrain.reduce((s,t)=>s+t.position.x,0)/64,z:state.terrain.reduce((s,t)=>s+t.position.z,0)/64};this.monster=m;const fresh=events.filter(e=>!this.seen.has(e));for(const e of fresh)this.seen.add(e);for(const e of this.seen)if(!events.includes(e))this.seen.delete(e);if(waiting&&this.left<=0){if(this.phase!=='tactical'){this.phase='tactical';this.reason='Player input — stable drone';this.shot=null;}return;}if(waiting)return;if(this.lastSection!==state.section){this.lastSection=state.section;this.choose('section reveal',m,'neighborhood',1.2);return;}if(this.phase==='tactical'){this.phase='action';this.reason='Tracking action';}const health=fresh.find(e=>e.type==='monster.health'&&e.after<e.before);const terrain=fresh.find(e=>e.type==='terrain.change');const arrival=fresh.find(e=>e.type==='unit.count'&&e.after>e.before);if(this.left>0)return;if(health)this.choose('Monster reaction',m,'action',1);else if(terrain)this.choose('Terrain impact',terrain.position,'action',1);else if(arrival){const u=state.units.find(u=>u.type===arrival.unitType);if(u)this.choose('Unit population increased',u.position,'action',1);}}
+ choose(reason,target,mode,duration){this.phase='action';this.reason=reason;this.shot={target,mode};this.left=duration;}
+ tick(dt){this.left=Math.max(0,this.left-dt);if(this.phase==='tactical')return {...this.center,az:0,el:1.43,dist:2850};if(this.shot&&this.left>0){const {target,mode}=this.shot;return {...target,az:.35,el:mode==='action'?1.05:1.27,dist:mode==='action'?1250:2350};}return this.monster?{...this.monster,az:.35,el:1.27,dist:2350}:null;}
+}
