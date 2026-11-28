@@ -1,3 +1,7 @@
+# CCC-Web 0.3.0
+
+Automatically fetches `../data/crush.atr`, validates the disk and starts INIT continuously. No manual disk selection. Deploy engine files in `CCC/` and the separately supplied, authorized disk in sibling `data/crush.atr`. For local testing serve their common parent with `python3 -m http.server 8000` and open `/CCC/`. The engine ZIP contains no disk image. Browser audio may require a user gesture.
+
 # CCC-Web 0.2.9
 
 City boundary and frustum containment disabled for all orbit shots; arrival shots may place the camera outside the map. Mechanical orbit elevation and zoom limits, obstruction checks and presentation timing retained. Map edges may be visible.
